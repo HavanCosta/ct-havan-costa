@@ -1,14 +1,21 @@
 public class Aluno {
     private String nome;
+    private int id;
     private int idade;
     private double mensalidade;
     private boolean ativo;
+    private String codigoTurma;
 
-    public Aluno(String nome, int idade, double mensalidade, boolean ativo) {
+    public Aluno(int id, String nome, int idade, double mensalidade, boolean ativo) {
+        this.id = id;
         setNome(nome);
         setIdade(idade);
         this.ativo = ativo;
         setMensalidade(mensalidade);
+    }
+
+    public int getID() {
+        return id;
     }
 
     public String getNome() {
@@ -21,7 +28,12 @@ public class Aluno {
             throw new IllegalArgumentException("Nome inválido!");
         }
     }
-
+    public String getCodigoTurma() {
+        return codigoTurma;
+    }
+    public void setCodigoTurma(String codigoTurma) {
+        this.codigoTurma = codigoTurma;
+    }
     public boolean isAtivo() {
         return ativo;
     }
@@ -37,7 +49,6 @@ public class Aluno {
     public void ativar() {
         setAtivo(true);
     }
-
     public int getIdade() {
         return idade;
     }
@@ -48,7 +59,6 @@ public class Aluno {
             throw new IllegalArgumentException("Idade inválida!");
         }
     }
-
     public double getMensalidade() {
         return mensalidade;
     }

@@ -6,6 +6,18 @@ out/
 !**/src/test/**/out/
 .kotlin
 
+### Dados particulares do sistema ###
+*.csv
+
+### Configurações e credenciais locais ###
+.env
+.env.*
+!.env.example
+
+### Arquivos temporários e logs ###
+*.log
+*.tmp
+
 ### Eclipse ###
 .apt_generated
 .classpath

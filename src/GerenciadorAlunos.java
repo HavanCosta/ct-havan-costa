@@ -1,12 +1,35 @@
+import java.io.IOException;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
-import java.text.Normalizer;
 
 public class GerenciadorAlunos {
     private final List<Aluno> alunos = new ArrayList<>();
+    private final ArquivoAlunos arquivo = new ArquivoAlunos();
+    private int proximoId = 1;
+
+    public int gerarProximoId() {
+        return proximoId++;
+    }
 
     public void cadastrarAluno(Aluno aluno) {
+        if (buscarAlunoPorNome(aluno.getNome()) != null) {
+            throw new IllegalArgumentException("Aluno já cadastrado!");
+        }
         alunos.add(aluno);
+    }
+
+    public boolean editarAluno(String nomeBusca, int novaIdade, double novaMensalidade) {
+        Aluno aluno = buscarAlunoPorNome(nomeBusca);
+
+        if (aluno == null) {
+            return false;
+        }
+
+        aluno.setIdade(novaIdade);
+        aluno.setMensalidade(novaMensalidade);
+
+        return true;
     }
 
     public List<Aluno> listarAlunos() {
@@ -42,12 +65,67 @@ public class GerenciadorAlunos {
 
     public int contarAlunosAtivos() {
         int quantidade = 0;
+
         for (Aluno aluno : alunos) {
             if (aluno.isAtivo()) {
                 quantidade++;
             }
         }
+
         return quantidade;
+    }
+
+    public int contarAlunosAtivosPorTurma(String codigoTurma) {
+        return buscarAlunosAtivosPorTurma(codigoTurma).size();
+    }
+
+    public List<Aluno> buscarAlunosAtivosPorTurma(String codigoTurma) {
+        List<Aluno> encontrados = new ArrayList<>();
+
+        for (Aluno aluno : alunos) {
+            if (aluno.isAtivo() && codigoTurma.equals(aluno.getCodigoTurma())) {
+                encontrados.add(aluno);
+            }
+        }
+        return encontrados;
+    }
+
+    public int contarAlunosInativos() {
+        int total = 0;
+
+        for (Aluno aluno : alunos) {
+            if (!aluno.isAtivo()) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    public int contarAlunosIsentos() {
+        int total = 0;
+
+        for (Aluno aluno : alunos) {
+            if (aluno.isIsento()) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    public double calcularMediaMensalidades() {
+        double total = 0;
+        int quantidade = 0;
+
+        for (Aluno aluno : alunos) {
+            if (aluno.isAtivo() && !aluno.isIsento()) {
+                total += aluno.getMensalidade();
+                quantidade++;
+            }
+        }
+        if (quantidade == 0) {
+            return 0;
+        }
+        return total / quantidade;
     }
 
     public double encontrarMaiorMensalidade() {
@@ -80,4 +158,21 @@ public class GerenciadorAlunos {
         }
         return resultado;
     }
+
+    public void salvarAlunos() throws IOException {
+        arquivo.salvarAlunos(alunos);
+    }
+
+    public void carregarAlunos() throws IOException {
+        alunos.clear();
+
+        alunos.addAll(arquivo.carregarAlunos());
+
+        proximoId = 1;
+
+        for (Aluno aluno : alunos) {
+            proximoId = Math.max(proximoId, aluno.getID() + 1);
+        }
+    }
 }
+
