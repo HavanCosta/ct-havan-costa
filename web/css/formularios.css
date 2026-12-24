@@ -1,0 +1,221 @@
+/* Campos de formulário */
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.campo-formulario label {
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Campos de entrada e seleção */
+
+.campo-formulario input,
+.campo-formulario select {
+  padding: 13px 14px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 10px;
+  font-size: 16px;
+  background-color: var(--cor-branca);
+  color: var(--cor-texto);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: var(--sombra-foco);
+}
+
+/* Organização dos campos em colunas */
+
+.linha-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.linha-formulario .campo-formulario {
+  min-width: 0;
+}
+
+.linha-nome-turma {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* Campos de horário */
+
+.campo-formulario input[type="time"] {
+  height: 46px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Agrupamento de modalidade e dias */
+
+.campo-modalidade,
+.campo-dias {
+  border: none;
+  padding: 0;
+  margin: 0 0 22px;
+  min-width: 0;
+}
+
+.campo-modalidade legend,
+.campo-dias legend {
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Seleção de modalidade */
+
+.opcoes-modalidade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.opcao-modalidade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  min-height: 46px;
+  box-sizing: border-box;
+  border: 2px solid var(--cor-cinza-claro);
+  border-radius: 10px;
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  position: relative;
+}
+
+.opcao-modalidade i {
+  font-size: 18px;
+}
+
+.opcao-modalidade:hover {
+  background-color: var(--cor-linha-alternada);
+}
+
+.opcao-modalidade:has(input:checked) {
+  background-color: var(--cor-azul-claro);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+/* Seleção dos dias da semana */
+
+.opcoes-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.opcoes-dias label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 10px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.opcoes-dias label:hover {
+  background-color: var(--cor-azul-claro);
+}
+
+.opcoes-dias label:has(input:checked) {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: var(--cor-branca);
+}
+
+/* Ocultar visualmente os controles nativos */
+
+.opcao-modalidade input,
+.opcoes-dias input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Acessibilidade e navegação pelo teclado */
+
+.opcao-modalidade:has(input:focus-visible),
+.opcoes-dias label:has(input:focus-visible) {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+/* Ações do formulário */
+
+.acoes-formulario {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.acoes-formulario button {
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Botão cancelar */
+
+#cancelar-turma {
+  background-color: var(--cor-botao-secundario);
+  color: var(--cor-cinza);
+}
+
+#cancelar-turma:hover {
+  background-color: var(--cor-cinza-claro);
+}
+
+/* Botão salvar desabilitado */
+
+#salvar-turma:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Responsividade */
+
+@media (max-width: 400px) {
+  .opcoes-dias {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .linha-nome-turma {
+    grid-template-columns: 1fr;
+  }
+}

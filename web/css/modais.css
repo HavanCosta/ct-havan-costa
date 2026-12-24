@@ -1,0 +1,189 @@
+/* Estrutura compartilhada dos modais */
+
+.modal-alunos,
+.modal-nova-turma {
+  border: none;
+  box-sizing: border-box;
+  background-color: var(--cor-branca);
+}
+
+/* Fundo escurecido e desfocado */
+
+.modal-alunos::backdrop,
+.modal-nova-turma::backdrop {
+  background-color: var(--cor-fundo-modal);
+  backdrop-filter: blur(4px);
+}
+
+/* Cabeçalho dos modais */
+
+.cabecalho-modal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.cabecalho-modal h2 {
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: 24px;
+}
+
+/* Botões de fechamento */
+
+#fechar-modal,
+#fechar-nova-turma {
+  background-color: var(--cor-botao-secundario);
+  color: var(--cor-cinza);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+#fechar-modal:hover,
+#fechar-nova-turma:hover {
+  background-color: var(--cor-erro-claro);
+  color: var(--cor-erro);
+}
+
+/* Modal de visualização de alunos */
+
+.modal-alunos {
+  width: 450px;
+  max-width: 90%;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: var(--sombra-modal);
+}
+
+/* Informações da turma */
+
+#informacoes-turma {
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  margin: 10px 0 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Resumo de alunos matriculados */
+
+.resumo-matriculados {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  margin: 0 0 10px;
+}
+
+/* Lista de alunos do modal */
+
+.aluno-modal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--cor-borda);
+  transition: 0.2s;
+}
+
+.aluno-modal:last-child {
+  border-bottom: none;
+}
+
+.aluno-modal:hover {
+  background-color: var(--cor-linha-alternada);
+  border-radius: 10px;
+}
+
+.aluno-modal span {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+/* Avatar dos alunos */
+
+.avatar-aluno {
+  width: 44px;
+  height: 44px;
+  background-color: var(--cor-azul-claro);
+  color: var(--cor-primaria);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Painel lateral de cadastro de turmas */
+
+.modal-nova-turma {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: 520px;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 22px 28px;
+  border-radius: 20px 0 0 20px;
+  overflow-y: auto;
+  box-shadow: var(--sombra-painel);
+}
+
+.modal-nova-turma .cabecalho-modal {
+  margin-bottom: 18px;
+}
+
+.modal-nova-turma > p {
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  margin: 10px 0 24px;
+}
+
+/* Espaçamento dos campos do painel */
+
+.modal-nova-turma .campo-formulario,
+.modal-nova-turma .campo-modalidade,
+.modal-nova-turma .campo-dias {
+  margin-bottom: 14px;
+}
+
+/* Animação de abertura do painel */
+
+.modal-nova-turma[open] {
+  animation: abrirPainel 0.3s ease-out;
+}
+
+@keyframes abrirPainel {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .modal-nova-turma {
+    width: 100%;
+    border-radius: 0;
+    padding: 22px 28px;
+  }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-nova-turma[open] {
+    animation: none;
+  }
+}

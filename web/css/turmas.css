@@ -1,0 +1,204 @@
+/* Estrutura da tela de turmas */
+
+#turmas:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Cabeçalho */
+
+.cabecalho-turmas h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  color: var(--cor-texto);
+}
+
+.cabecalho-turmas p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--cor-texto-secundario);
+}
+
+#btn-nova-turma {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Lista de turmas */
+
+.lista-turmas {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+}
+
+/* Cartão da turma */
+
+.cartao-turma {
+  --cor-ocupacao: var(--cor-sucesso);
+
+  background-color: var(--cor-branca);
+  padding: 24px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  box-shadow: var(--sombra-cartao);
+  transition: 0.3s;
+}
+
+.cartao-turma:hover {
+  transform: translate(-4px);
+  box-shadow: var(--sombra-cartao-hover);
+}
+
+.topo-turma {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Informações da turma */
+
+.cartao-turma h2 {
+  color: var(--cor-texto);
+  font-size: 28px;
+  margin: 22px 0;
+}
+
+.cartao-turma p {
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cartao-turma i {
+  color: var(--cor-primaria);
+  font-size: 18px;
+}
+
+/* Identificação e situação */
+
+.tipo-turma,
+.status-turma {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tipo-turma {
+  background-color: var(--cor-azul-claro);
+  color: var(--cor-primaria);
+}
+
+.status-turma {
+  background-color: var(--cor-verde-claro);
+  color: var(--cor-sucesso);
+}
+
+/* Estados de ocupação */
+
+.cartao-turma.quase-lotada {
+  --cor-ocupacao: var(--cor-atencao);
+}
+
+.cartao-turma.lotada {
+  --cor-ocupacao: var(--cor-erro);
+}
+
+/* Porcentagem e vagas */
+
+.porcentagem-turma {
+  margin-left: auto;
+  color: var(--cor-ocupacao);
+  font-size: 15px;
+}
+
+.cartao-turma .vagas-turma {
+  color: var(--cor-ocupacao);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Barra de ocupação */
+
+.cartao-turma progress {
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  appearance: none;
+  background-color: var(--cor-borda);
+}
+
+/* Chrome, Edge e Safari */
+
+.cartao-turma progress::-webkit-progress-bar {
+  background-color: var(--cor-borda);
+}
+
+.cartao-turma progress::-webkit-progress-value {
+  background-color: var(--cor-ocupacao);
+  border-radius: 10px;
+}
+
+/* Firefox */
+
+.cartao-turma progress::-moz-progress-bar {
+  background-color: var(--cor-ocupacao);
+  border-radius: 10px;
+}
+
+/* Área de ações */
+
+.acoes-turma {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.acoes-turma button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Botão visualizar alunos */
+
+.btn-ver-alunos {
+  flex: 1;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branca);
+}
+
+.btn-ver-alunos i {
+  color: var(--cor-branca);
+}
+
+/* Botões de edição e opções */
+
+.btn-editar-turma,
+.btn-opcoes-turma {
+  background-color: var(--cor-botao-secundario);
+  width: 42px;
+}
+
+.btn-editar-turma:hover,
+.btn-opcoes-turma:hover {
+  background-color: var(--cor-botao-secundario-hover);
+}

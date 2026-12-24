@@ -1,0 +1,135 @@
+/* Cabeçalho do dashboard */
+
+.cabecalho-dashboard h1 {
+  font-size: 36px;
+  color: var(--cor-titulo);
+  margin: 0;
+}
+
+.cabecalho-dashboard p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: var(--cor-cinza);
+  margin: 12px 0 28px;
+}
+
+.cabecalho-dashboard i {
+  color: var(--cor-primaria);
+  font-size: 22px;
+}
+
+/* Banner da próxima turma */
+
+.proxima-turma {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--cor-gradiente) 0%,
+      var(--cor-primaria) 40%,
+      transparent 85%
+    ),
+    url("../img/quadra-ct.png");
+  background-size: cover;
+  background-position: center top;
+  padding: 32px;
+  border-radius: 18px;
+  color: var(--cor-branca);
+  margin-bottom: 24px;
+}
+
+.proxima-turma h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.proxima-turma h3 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.proxima-turma p {
+  font-size: 18px;
+}
+
+.proxima-turma p i {
+  color: var(--cor-icone-local);
+}
+
+.proxima-turma a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--cor-branca);
+  color: var(--cor-primaria);
+  padding: 14px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Indicadores */
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.indicador {
+  background-color: var(--cor-branca);
+  padding: 22px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.indicador i {
+  background-color: var(--cor-azul-claro);
+  color: var(--cor-primaria);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.indicador p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.indicador strong {
+  font-size: 28px;
+  color: var(--cor-texto);
+}
+
+/* Cores dos indicadores */
+
+/* Turmas de hoje */
+
+.indicador .bi-calendar-event {
+  background-color: var(--cor-roxo-claro);
+  color: var(--cor-roxo);
+}
+
+/* Presenças de hoje */
+
+.indicador .bi-check-circle {
+  background-color: var(--cor-verde-claro);
+  color: var(--cor-verde);
+}
+
+/* Receita prevista */
+
+.indicador .bi-wallet2 {
+  background-color: var(--cor-laranja-claro);
+  color: var(--cor-laranja);
+}
